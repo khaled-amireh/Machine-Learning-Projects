@@ -101,6 +101,28 @@ flowchart TD
 
 These are three independent single-feature fits. The comparison table is manually populated after evaluation, and plots do not feed into metric calculations. No combined advertising regressor is present.
 
+## 08 Simple Linear Regression
+
+Each block constructs `LinearRegression()` without custom parameters and fits `reg.fit(X_train, y_train)`. With one predictor, ordinary least squares estimates the line:
+
+$$\widehat{Sales} = \beta_0 + \beta_1 x$$
+
+The coefficient describes the fitted change in predicted sales scale for a one-unit increase in that channel's recorded scale. The intercept is the fitted prediction at zero spend; it is not a measured no-advertising sales baseline. Neither parameter is a causal effect. Coefficient and intercept values are not printed in the saved advertising outputs and are not invented here. Predictions come from `reg.predict(X_test)`.
+
+A useful linear conditional mean, representative independent observations and stable relationships matter for generalization. Constant error variance and approximately normal errors matter particularly for conventional uncertainty estimates; the notebook does not test these assumptions or estimate intervals. Least squares can be sensitive to influential points, and extrapolating outside the observed spend range is unvalidated. See the [methodology notes](docs/METHODOLOGY.md).
+
+## 13 Technical Decisions and Trade-Offs
+
+| Implemented choice | Benefit | Trade-off |
+|---|---|---|
+| One raw feature per fit | Easy to explain and inspect | Omits other channels and interactions |
+| Ordinary least squares with intercept | Simple interpretable baseline | Straight-line mean; sensitive to influential observations |
+| Shared 80/20 holdout and seed 1 | Comparable test rows across channels | Only 40 test rows; ranking uncertainty is not quantified |
+| MSE, RMSE and R² | Error magnitude plus relative fit | No per-group errors, intervals or external evaluation |
+| Notebook-based workflow | Readable saved narrative and charts | Shared mutable variables and manually entered comparison values |
+
+No hyperparameter search, regularization, cross-validation or deployment is implemented. The simplicity makes the learning workflow inspectable; it does not make the model production-validated.
+
 ## 17 Future Roadmap, Author and Credits
 
 **Khaled Amireh** · [GitHub](https://github.com/khaled-amireh) · [Portfolio](https://portfolio-1kpn.onrender.com)
