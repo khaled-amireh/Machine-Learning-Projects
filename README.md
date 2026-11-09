@@ -111,6 +111,22 @@ The coefficient describes the fitted change in predicted sales scale for a one-u
 
 A useful linear conditional mean, representative independent observations and stable relationships matter for generalization. Constant error variance and approximately normal errors matter particularly for conventional uncertainty estimates; the notebook does not test these assumptions or estimate intervals. Least squares can be sensitive to influential points, and extrapolating outside the observed spend range is unvalidated. See the [methodology notes](docs/METHODOLOGY.md).
 
+## 09 Model Experiments
+
+### TV Advertising
+
+**Input:** `TV`, column 0. **Estimator:** default `LinearRegression()`. **Split:** 160 train / 40 test, seed 1. Cells 16–28 contain selection, fitting, prediction, charts and evaluation.
+
+| Saved metric | Value |
+|---|---:|
+| MSE | 10.85934532560827 |
+| RMSE | 3.2953520791575928 |
+| R² | 0.41535307148347855 |
+
+![Original TV test scatter and training-fitted regression line, saved in cell 26](docs/figures/tv-test.png)
+
+The original test figure uses `X_test, y_test` for red points and the training-fitted line evaluated at training coordinates. TV has the strongest saved holdout fit among the three single-channel models, with substantial unexplained variation. Its R² is a regression score, not classification accuracy. The [original training figure](docs/figures/tv-train.png) is also preserved as a verbatim copy of its embedded output.
+
 ## 13 Technical Decisions and Trade-Offs
 
 | Implemented choice | Benefit | Trade-off |
