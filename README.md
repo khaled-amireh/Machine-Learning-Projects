@@ -1,177 +1,50 @@
 <div align="center">
 
-#  Advertising Sales Prediction
+![Advertising Intelligence: understanding advertising spend and sales through machine learning](images/advertising-intelligence-banner.svg)
 
-### Comparing TV, Radio, and Newspaper spend as predictors of sales with Simple Linear Regression
+# ADVERTISING INTELLIGENCE
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-Linear%20Regression-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-Data%20Processing-150458?style=flat-square&logo=pandas&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Completed-2ea44f?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-lightgrey?style=flat-square)
+### Understanding Advertising Spend and Sales Through Machine Learning
 
-*Three single-feature regression models, built and compared to answer one question: which advertising channel actually drives sales?*
+![Python](https://img.shields.io/badge/Python-notebook-3776AB?style=flat-square&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-data-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-arrays-013243?style=flat-square&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-visualization-1D4ED8?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-linear_regression-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 
-[About](#-about-the-project) • [Objective](#-objective) • [Dataset](#-dataset) • [Workflow](#-project-workflow) • [Results](#-results--summary) • [Installation](#-installation)
+**200 observations ? 3 independent predictors ? 1 shared holdout design**
 
-</div>
-
----
-
-##  About the Project
-
-This project is part of an ongoing Machine Learning learning journey. Three separate **Simple Linear Regression** models were built with Python and Scikit-learn, each predicting product sales from a single advertising channel.
-
-The goal wasn't just to produce a prediction — it was to work through the **complete ML workflow** end to end: data preparation, model training, visualization, evaluation, and comparison, using a problem simple enough to isolate and understand each step clearly.
-
----
-
-##  Objective
-
-Rather than building one model with multiple inputs, this project deliberately trains **three independent single-feature models** — one per advertising channel:
-
-| Model | Input Feature | Question It Answers |
-|---|---|---|
-| Model 1 | TV Advertising | How well does TV spend alone predict sales? |
-| Model 2 | Radio Advertising | How well does radio spend alone predict sales? |
-| Model 3 | Newspaper Advertising | How well does newspaper spend alone predict sales? |
-
-Comparing the three in isolation — rather than jumping straight to a multi-feature model — makes it possible to directly rank **which channel has the strongest standalone relationship with sales**, which is the central question this project answers.
-
----
-
-##  Dataset
-
-**Dataset:** Advertising Dataset
-
-| Role | Feature |
-|---|---|
-| Input (used one at a time) | TV Advertising |
-| Input (used one at a time) | Radio Advertising |
-| Input (used one at a time) | Newspaper Advertising |
-| **Target** | **Sales** |
-
----
-
-##  Tools and Libraries
-
-| Category | Tools |
-|---|---|
-| Language | Python |
-| Data Handling | Pandas, NumPy |
-| Visualization | Matplotlib |
-| Machine Learning | Scikit-learn |
-
----
-
-##  Project Workflow
-
-```mermaid
-flowchart LR
-    A[Load Dataset] --> B[Select Single Feature]
-    B --> C[Train/Test Split]
-    C --> D[Train Linear Regression]
-    D --> E[Predict on Test Set]
-    E --> F[Visualize Regression Line]
-    F --> G[Evaluate: MSE, RMSE, R²]
-    G --> H[Compare All 3 Models]
-```
-
-1. **Load the dataset** using Pandas.
-2. **Select the input feature** for single-feature regression (TV, Radio, or Newspaper).
-3. **Split the dataset** into training and testing sets (`train_test_split`).
-4. **Train a Simple Linear Regression model** (`LinearRegression`).
-5. **Predict** the test set results.
-6. **Visualize the regression line** against the actual data points using Matplotlib.
-7. **Evaluate performance** using:
-   - **Mean Squared Error (MSE)**
-   - **Root Mean Squared Error (RMSE)**
-   - **R² Score**
-8. **Compare all three models** side by side with comparison tables and bar charts.
-
-This same seven-step process was repeated independently for each advertising channel, keeping the methodology identical across all three so the final comparison is a fair, apples-to-apples ranking rather than an artifact of inconsistent preprocessing.
-
----
-
-##  Results & Summary
-
-After evaluating all three models on the held-out test set:
-
-| Channel | R² Score | MSE / RMSE | Relative Performance |
-|---|:---:|:---:|---|
-|  **TV Advertising** | **Highest** | **Lowest** |  Strongest predictor |
-|  **Radio Advertising** | Moderate | Moderate |  Middle performer |
-|  **Newspaper Advertising** | Lowest | Highest |  Weakest predictor |
-
-> Exact metric values for each model are available in the notebook — the table above summarizes the relative ranking established by the evaluation.
-
-### Why This Ranking Makes Sense
-
-A higher R² paired with lower MSE/RMSE on the **TV** model indicates sales variance is best explained by a straight-line relationship with TV spend specifically — the other two channels show a weaker, noisier linear relationship with sales, which is exactly what the comparison was designed to surface.
-
----
-
-##  Conclusion
-
-Based on the evaluation metrics, **TV advertising is the strongest single feature for predicting sales** when modeled with Simple Linear Regression — it produced both the highest R² Score and the lowest error (MSE/RMSE) of the three channels tested. **Newspaper advertising** was the weakest standalone predictor among the three.
-
-This points toward a natural next step: since no single channel captures the full picture, a **multiple linear regression** model combining all three channels would likely outperform any one of these single-feature models individually.
-
----
-
-##  Project Structure
-
-```
-Advertising-Sales-Prediction/
-│
-├── data/
-│   └── advertising.csv
-├── notebooks/
-│   └── advertising_sales_prediction.ipynb
-├── README.md
-└── requirements.txt
-```
-
----
-
-##  Installation
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/khaled-amireh/Advertising-Sales-Prediction.git
-cd Advertising-Sales-Prediction
-
-# 2. Create and activate a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-
-# 4. Launch the notebook
-jupyter notebook notebooks/advertising_sales_prediction.ipynb
-```
-
----
-
-##  Future Improvements
-
-- [ ] Build a **Multiple Linear Regression** model combining all three channels
-- [ ] Test for multicollinearity between advertising channels before combining them
-- [ ] Add polynomial or interaction terms to capture non-linear advertising effects
-- [ ] Cross-validate each model for a more robust performance estimate
-- [ ] Explore regularized regression (Ridge/Lasso) once multiple features are combined
-
----
-
-##  Author
-
-**Khaled Amireh**
-
----
-
-<div align="center">
-
-*If you found this project useful, consider giving it a ⭐ on GitHub.*
+[Overview](#01-executive-overview) ? [Business problem](#02-the-business-problem) ? [Objectives](#04-project-objectives) ? [Author](#17-future-roadmap-author-and-credits)
 
 </div>
+
+## 01 Executive Overview
+
+How much can a single advertising channel tell us about sales? This case study compares three separate **Simple Linear Regression** models: **TV ? Sales**, **Radio ? Sales**, and **Newspaper ? Sales**. Each uses the same 200-row dataset and an 80/20 split with `random_state=1`.
+
+The saved holdout results rank **TV first** (R? **0.415353**), **Radio second** (R? **0.357139**) and **Newspaper third** (R? **?0.176652**). TV has the lowest saved MSE and RMSE; Newspaper performs worse than a constant prediction equal to the test-target mean under R?'s definition. This is evidence about one predictive experiment, not proof of channel effectiveness or causal return on spend.
+
+> **Evidence standard:** Results are transcribed from existing notebook outputs. Documentation work did not execute training or regenerate charts. See the [repository evidence and original hashes](docs/REPOSITORY_EVIDENCE.md).
+
+The advertising implementation is [Simple_Linear_Regression_Project.ipynb](Simple_Linear_Regression_Project.ipynb). The companion [Multiple_Linear_Regression_Project.ipynb](Multiple_Linear_Regression_Project.ipynb) predicts **Ames house prices** from an untracked dataset; it is not a combined advertising model and contributes no advertising results.
+
+## 02 The Business Problem
+
+Marketing teams need to understand how recorded advertising expenditure relates to sales before evaluating budget scenarios. A single-channel model offers an interpretable baseline: given one spend variable, how well does a straight line predict the observed sales target on held-out rows?
+
+Comparing channels under a shared evaluation design helps identify useful standalone predictive signals. It cannot determine an optimal budget, incremental sales, revenue uplift, or ROI. The data has no documented experiment, campaign chronology, pricing, or control variables. Correlated spending, omitted influences and an unknown collection process limit business conclusions.
+
+## 04 Project Objectives
+
+- Build one interpretable baseline for each of `TV`, `Radio` and `Newspaper`.
+- Keep the target, split ratio and random seed consistent across experiments.
+- Compare held-out errors and explained variance using saved notebook evidence.
+- Examine authentic fitted-line plots while documenting their labeling limitations.
+
+Each model receives **one feature**, not all three. Combining channels, estimating interactions and optimizing budgets would be separate future experiments. The current work provides an educational predictive baseline and an auditable account of its limitations.
+
+## 17 Future Roadmap, Author and Credits
+
+**Khaled Amireh** ? [GitHub](https://github.com/khaled-amireh) ? [Portfolio](https://portfolio-1kpn.onrender.com)
+
+Built with Python, pandas, NumPy, Matplotlib and scikit-learn. No license file is present in the tracked repository; no license grant is asserted here. The original dataset publisher and redistribution terms are not documented in the checkout.
