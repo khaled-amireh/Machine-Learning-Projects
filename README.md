@@ -185,6 +185,16 @@ Values are rounded to six decimals here; exact saved values appear in each exper
 
 TV leads on all three saved metrics, followed by Radio. Newspaper's negative R² indicates poor performance under this evaluation. There is no repeated-split uncertainty estimate or statistical test establishing a stable TV–Radio ranking, and no evidence that reallocating budget to TV would cause more sales.
 
+## 12 Regression Visual Analysis
+
+![Original saved comparison of holdout R-squared values](docs/figures/comparison-r2.png)
+
+The original comparison bars agree with the saved metric table: TV and Radio have positive R², while Newspaper falls below zero. [MSE](docs/figures/comparison-mse.png) and [RMSE](docs/figures/comparison-rmse.png) charts show the same ordering, with lower errors favoring TV on this holdout.
+
+The fitted-line plots show observed Sales against channel expenditure, **not predicted-versus-actual scatterplots**. Red points are observed targets; blue lines are training-fitted predictions at training inputs. TV's test scatter visibly retains substantial spread around the line. Radio and Newspaper only have valid training scatters saved, despite their additional “Testing Set” titles.
+
+No residual plot or formal outlier diagnostic is available. Vertical separation from a fitted line suggests prediction errors, but these charts alone cannot establish normal errors, constant variance, or which observations are influential. The [figure provenance and reading guide](docs/FIGURES.md) identifies all nine unchanged embedded PNG copies and their source cells.
+
 ## 13 Technical Decisions and Trade-Offs
 
 | Implemented choice | Benefit | Trade-off |
