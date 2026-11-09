@@ -66,6 +66,41 @@ After fitting, the notebook plots sales against each single input with an overla
 
 The [notebook guide](docs/NOTEBOOK_GUIDE.md) maps the actual checks, experiments and visual outputs without requiring any cell execution.
 
+## 06 Data Preparation
+
+The implemented order is **load → inspect → select raw feature and target → split → fit**. Missingness and duplicate operations only report counts. No rows are removed, no values are imputed, and no scaling, encoding, target transformation or scikit-learn `Pipeline` is implemented for advertising.
+
+For TV, Radio and Newspaper, `iloc[:,[0]]`, `iloc[:,[1]]` and `iloc[:,[2]]` respectively produce one-column feature arrays. `iloc[:,-1]` selects `Sales` as the one-dimensional target. Every split calls `train_test_split(X, y, test_size=0.2, random_state=1)`, giving **160 training rows and 40 test rows**. Matching lengths, row order and split parameters imply the same held-out observations across channels.
+
+Validation inspects the full dataset before the split but fits no data-dependent transformation. This is different from the companion housing notebook, whose pre-split imputation and encoding create an evaluation concern described in the audit.
+
+## 07 Machine Learning Architecture
+
+```mermaid
+flowchart TD
+    A["Advertising.csv: 200 rows"] --> B["Inspect schema, summaries, nulls and duplicates"]
+    B --> T["Select TV and Sales"]
+    B --> R["Select Radio and Sales"]
+    B --> N["Select Newspaper and Sales"]
+    T --> TS["TV: 160 train / 40 test; seed 1"]
+    R --> RS["Radio: 160 train / 40 test; seed 1"]
+    N --> NS["Newspaper: 160 train / 40 test; seed 1"]
+    TS --> TF["Fit LinearRegression on TV training rows"]
+    RS --> RF["Fit LinearRegression on Radio training rows"]
+    NS --> NF["Fit LinearRegression on Newspaper training rows"]
+    TF --> TP["Predict TV test rows; calculate MSE, RMSE, R2"]
+    RF --> RP["Predict Radio test rows; calculate MSE, RMSE, R2"]
+    NF --> NP["Predict Newspaper test rows; calculate MSE, RMSE, R2"]
+    TP --> C["Manually entered comparison table and bar charts"]
+    RP --> C
+    NP --> C
+    TF --> V["Saved fitted-line plots; Radio and Newspaper test titles use training points"]
+    RF --> V
+    NF --> V
+```
+
+These are three independent single-feature fits. The comparison table is manually populated after evaluation, and plots do not feed into metric calculations. No combined advertising regressor is present.
+
 ## 17 Future Roadmap, Author and Credits
 
 **Khaled Amireh** · [GitHub](https://github.com/khaled-amireh) · [Portfolio](https://portfolio-1kpn.onrender.com)
