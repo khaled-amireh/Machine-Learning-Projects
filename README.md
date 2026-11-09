@@ -221,6 +221,41 @@ There is no confirmed advertising target leakage, feature/target misalignment or
 
 The [complete read-only code audit](docs/CODE_AUDIT.md) records **0 Critical, 1 High, 3 Medium and 1 Low** findings, including potential risks and reproducibility issues. The High finding concerns housing preprocessing, not the advertising fits. Original analytical artifacts remain unchanged.
 
+## 16 Installation and Reproduction
+
+Clone the repository and work from its root:
+
+```bash
+git clone https://github.com/khaled-amireh/Advertising_Sales_Prediction.git
+cd Advertising_Sales_Prediction
+python -m venv .venv
+```
+
+Activate on **Windows PowerShell**:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Or on **macOS/Linux**:
+
+```bash
+source .venv/bin/activate
+```
+
+Install the directly imported libraries and a notebook interface, then open the actual notebook:
+
+```bash
+python -m pip install numpy pandas matplotlib scikit-learn notebook
+python -m notebook Simple_Linear_Regression_Project.ipynb
+```
+
+On systems exposing only `python3`, use `python3` for virtual-environment creation. [Advertising.csv](Advertising.csv) is already tracked; no dataset download is needed. Keep the notebook working directory at the repository root so its relative CSV path resolves.
+
+**Environment limitation:** both notebooks record Python **3.11.9**, but package versions are not saved and no dependency manifest or lockfile exists. The install command supplies the observed dependencies; it does not recreate a verified historical environment. View the saved notebook without executing it to inspect the original evidence. A future “Restart Kernel and Run All” trains models and changes in-memory outputs; this documentation task did not run it or save notebook changes.
+
+The housing notebook additionally needs the exact, absent `AmesHousing.csv`; substituting the advertising CSV is invalid. See [reproduction boundaries and troubleshooting](docs/REPRODUCIBILITY.md) for both notebooks.
+
 ## 17 Future Roadmap, Author and Credits
 
 **Khaled Amireh** · [GitHub](https://github.com/khaled-amireh) · [Portfolio](https://portfolio-1kpn.onrender.com)
