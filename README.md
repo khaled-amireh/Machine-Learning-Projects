@@ -58,6 +58,14 @@ Saved validation reports **zero null values** in every column and **zero duplica
 
 Each model receives **one feature**, not all three. Combining channels, estimating interactions and optimizing budgets would be separate future experiments. The current work provides an educational predictive baseline and an auditable account of its limitations.
 
+## 05 Exploratory Data Analysis
+
+Exploration begins with schema inspection, descriptive statistics, per-column null counts and a duplicate-row count (cells 7, 9, 11, 13). The saved summaries show substantial variation in all three recorded advertising features and the sales target; they do not establish cause and effect.
+
+After fitting, the notebook plots sales against each single input with an overlaid fitted line, then compares R², MSE and RMSE in bar charts. These are model visualizations rather than a separate pre-fit correlation study. There is no saved correlation matrix, pairplot, distribution study, residual plot, or formal outlier test. Radio and Newspaper figures titled “Testing Set” use training points; see the cell inventory before interpreting them.
+
+The [notebook guide](docs/NOTEBOOK_GUIDE.md) maps the actual checks, experiments and visual outputs without requiring any cell execution.
+
 ## 17 Future Roadmap, Author and Credits
 
 **Khaled Amireh** · [GitHub](https://github.com/khaled-amireh) · [Portfolio](https://portfolio-1kpn.onrender.com)
