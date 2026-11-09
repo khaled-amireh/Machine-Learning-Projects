@@ -159,6 +159,32 @@ Newspaper has the largest saved prediction errors and a negative holdout R². It
 
 > **Visualization defect:** the [original figure titled “Testing Set”](docs/figures/newspaper-test-labeled.png) (cell 56) also scatters training data. Cell 58 evaluates test predictions correctly in source. No genuine Newspaper holdout scatter is saved in this notebook.
 
+## 10 Model Evaluation
+
+Cells 28, 43 and 58 compute `mean_squared_error(y_test, y_pred)`, `np.sqrt(mse)` and `r2_score(y_test, y_pred)`. **MAE is not implemented for advertising**; the housing notebook's MAE belongs to another target and dataset.
+
+| Metric | Interpretation | Scale |
+|---|---|---|
+| MSE | Average squared test prediction error; lower is better | Squared recorded Sales units |
+| RMSE | Square root of MSE; emphasizes larger errors | Recorded Sales units, whose real-world scaling is undocumented |
+| R² | `1 - squared error / test-target total variation`; higher is better | Dimensionless; may be negative |
+
+R² is **not a classification accuracy percentage**. A negative value means greater squared error than predicting the test-target mean for every observation. That reference is part of the score definition, not a separately fitted deployable baseline. No MAE, confidence interval or cross-validated result is fabricated.
+
+Read-only consistency checks found that each saved RMSE squares to its MSE, each saved R² agrees with its MSE and the shared test-target variation, and the comparison constants exactly match the saved per-model streams. These checks do not reconstruct unsaved advertising predictions. See the [metric evidence](docs/METRICS.md).
+
+## 11 Channel Comparison
+
+| Shared-holdout rank | Channel | Saved R² | Saved MSE | Saved RMSE |
+|---:|---|---:|---:|---:|
+| 1 | **TV** | **0.415353** | **10.859345** | **3.295352** |
+| 2 | Radio | 0.357139 | 11.940633 | 3.455522 |
+| 3 | Newspaper | -0.176652 | 21.855359 | 4.674972 |
+
+Values are rounded to six decimals here; exact saved values appear in each experiment. All channels use the same target rows and split settings, supporting this within-holdout comparison. The table in notebook cell 61 is **manually entered** and agrees with those outputs today; it would need review after any future experiment.
+
+TV leads on all three saved metrics, followed by Radio. Newspaper's negative R² indicates poor performance under this evaluation. There is no repeated-split uncertainty estimate or statistical test establishing a stable TV–Radio ranking, and no evidence that reallocating budget to TV would cause more sales.
+
 ## 13 Technical Decisions and Trade-Offs
 
 | Implemented choice | Benefit | Trade-off |
