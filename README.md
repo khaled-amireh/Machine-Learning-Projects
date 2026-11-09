@@ -143,6 +143,22 @@ Radio ranks second on the shared holdout. Its training chart shows a positive fi
 
 > **Visualization defect:** the [original figure titled “Testing Set”](docs/figures/radio-test-labeled.png) (cell 41) scatters `X_train, y_train`, so it does not visualize the holdout. The numerical metrics in cell 43 still use `y_test, y_pred`. The figure is preserved without correction.
 
+### Newspaper Advertising
+
+**Input:** `Newspaper`, column 2. **Estimator:** default `LinearRegression()`. **Split:** 160 train / 40 test, seed 1. Cells 46–58 contain the experiment.
+
+| Saved metric | Value |
+|---|---:|
+| MSE | 21.855358682807495 |
+| RMSE | 4.674971516791038 |
+| R² | -0.17665180933129299 |
+
+![Original Newspaper training scatter and fitted line, saved in cell 54](docs/figures/newspaper-train.png)
+
+Newspaper has the largest saved prediction errors and a negative holdout R². Its modest upward fitted training line does not translate into useful test performance relative to the test-mean reference underlying R². This does not prove newspaper advertising has no business value.
+
+> **Visualization defect:** the [original figure titled “Testing Set”](docs/figures/newspaper-test-labeled.png) (cell 56) also scatters training data. Cell 58 evaluates test predictions correctly in source. No genuine Newspaper holdout scatter is saved in this notebook.
+
 ## 13 Technical Decisions and Trade-Offs
 
 | Implemented choice | Benefit | Trade-off |
