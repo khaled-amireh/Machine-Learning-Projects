@@ -207,6 +207,20 @@ No residual plot or formal outlier diagnostic is available. Vertical separation 
 
 No hyperparameter search, regularization, cross-validation or deployment is implemented. The simplicity makes the learning workflow inspectable; it does not make the model production-validated.
 
+## 14 Reliability and Limitations
+
+| Evidence category | Assessment |
+|---|---|
+| Confirmed advertising correctness issue | Radio and Newspaper “Testing Set” plots display training observations; the metric calls use test targets and predictions |
+| Potential maintenance risks | Manual comparison constants and reused notebook variables can become inconsistent during future interactive edits |
+| Separate housing concern | Data-dependent imputation and encoding occur before splitting; `AmesHousing.csv` is missing |
+| Methodological limits | 200 observations, one 40-row holdout, no cross-validation or intervals; linear assumptions and influence are untested |
+| Data and business limits | Original units, provenance, sampling and entity/time independence are undocumented; causal effects and ROI are unidentified |
+
+There is no confirmed advertising target leakage, feature/target misalignment or metric-formula error in the inspected source. Saved results are internally consistent, but historical predictions cannot be independently reconstructed from outputs alone without a fresh experiment. The shared holdout supports comparison within this run; it does not prove the ranking will persist in new data. No overfitting or underfitting diagnosis is established by a train–test error analysis, because training metrics are not saved.
+
+The [complete read-only code audit](docs/CODE_AUDIT.md) records **0 Critical, 1 High, 3 Medium and 1 Low** findings, including potential risks and reproducibility issues. The High finding concerns housing preprocessing, not the advertising fits. Original analytical artifacts remain unchanged.
+
 ## 17 Future Roadmap, Author and Credits
 
 **Khaled Amireh** · [GitHub](https://github.com/khaled-amireh) · [Portfolio](https://portfolio-1kpn.onrender.com)
