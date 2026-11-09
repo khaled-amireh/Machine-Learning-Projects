@@ -14,7 +14,9 @@
 
 **200 observations · 3 independent predictors · 1 shared holdout design**
 
-[Overview](#01-executive-overview) · [Business problem](#02-the-business-problem) · [Dataset](#03-dataset-intelligence) · [Objectives](#04-project-objectives) · [Author](#17-future-roadmap-author-and-credits)
+[Overview](#01-executive-overview) · [Dataset](#03-dataset-intelligence) · [Workflow](#07-machine-learning-architecture) · [Experiments](#09-model-experiments) · [Results](#11-channel-comparison)
+
+[Visual analysis](#12-regression-visual-analysis) · [Audit](#14-reliability-and-limitations) · [Repository](#15-repository-structure) · [Reproduce](#16-installation-and-reproduction) · [Roadmap and author](#17-future-roadmap-author-and-credits)
 
 </div>
 
@@ -78,28 +80,28 @@ Validation inspects the full dataset before the split but fits no data-dependent
 
 ```mermaid
 flowchart TD
-    A["Advertising.csv: 200 rows"] --> B["Inspect schema, summaries, nulls and duplicates"]
-    B --> T["Select TV and Sales"]
-    B --> R["Select Radio and Sales"]
-    B --> N["Select Newspaper and Sales"]
-    T --> TS["TV: 160 train / 40 test; seed 1"]
-    R --> RS["Radio: 160 train / 40 test; seed 1"]
-    N --> NS["Newspaper: 160 train / 40 test; seed 1"]
-    TS --> TF["Fit LinearRegression on TV training rows"]
-    RS --> RF["Fit LinearRegression on Radio training rows"]
-    NS --> NF["Fit LinearRegression on Newspaper training rows"]
-    TF --> TP["Predict TV test rows; calculate MSE, RMSE, R2"]
-    RF --> RP["Predict Radio test rows; calculate MSE, RMSE, R2"]
-    NF --> NP["Predict Newspaper test rows; calculate MSE, RMSE, R2"]
-    TP --> C["Manually entered comparison table and bar charts"]
+    A["Advertising.csv"] --> B["Inspect 200 rows and 4 columns"]
+    B --> T["TV and Sales"]
+    B --> R["Radio and Sales"]
+    B --> N["Newspaper and Sales"]
+    T --> TS["Split 80/20; seed 1"]
+    R --> RS["Split 80/20; seed 1"]
+    N --> NS["Split 80/20; seed 1"]
+    TS --> TF["Fit TV LinearRegression"]
+    RS --> RF["Fit Radio LinearRegression"]
+    NS --> NF["Fit Newspaper LinearRegression"]
+    TF --> TP["Test predictions and metrics"]
+    RF --> RP["Test predictions and metrics"]
+    NF --> NP["Test predictions and metrics"]
+    TP --> C["Manual comparison table and bars"]
     RP --> C
     NP --> C
-    TF --> V["Saved fitted-line plots; Radio and Newspaper test titles use training points"]
+    TF --> V["Saved fitted-line plots"]
     RF --> V
     NF --> V
 ```
 
-These are three independent single-feature fits. The comparison table is manually populated after evaluation, and plots do not feed into metric calculations. No combined advertising regressor is present.
+These are three independent single-feature fits, each using 160 training and 40 test rows. Metrics are MSE, RMSE and R². The comparison table is manually populated after evaluation, and plots do not feed into metric calculations. Radio and Newspaper test-titled plots use training points. No combined advertising regressor is present.
 
 ## 08 Simple Linear Regression
 
@@ -221,6 +223,42 @@ There is no confirmed advertising target leakage, feature/target misalignment or
 
 The [complete read-only code audit](docs/CODE_AUDIT.md) records **0 Critical, 1 High, 3 Medium and 1 Low** findings, including potential risks and reproducibility issues. The High finding concerns housing preprocessing, not the advertising fits. Original analytical artifacts remain unchanged.
 
+## 15 Repository Structure
+
+The complete tracked file tree after documentation work is:
+
+```text
+Advertising_Sales_Prediction/
+|-- docs/
+|   |-- figures/
+|   |   |-- comparison-mse.png
+|   |   |-- comparison-r2.png
+|   |   |-- comparison-rmse.png
+|   |   |-- newspaper-test-labeled.png
+|   |   |-- newspaper-train.png
+|   |   |-- radio-test-labeled.png
+|   |   |-- radio-train.png
+|   |   |-- tv-test.png
+|   |   `-- tv-train.png
+|   |-- CODE_AUDIT.md
+|   |-- DATASET.md
+|   |-- FIGURES.md
+|   |-- METHODOLOGY.md
+|   |-- METRICS.md
+|   |-- NOTEBOOK_GUIDE.md
+|   |-- REPOSITORY_EVIDENCE.md
+|   |-- REPRODUCIBILITY.md
+|   `-- VALIDATION.md
+|-- images/
+|   `-- advertising-intelligence-banner.svg
+|-- Advertising.csv
+|-- Multiple_Linear_Regression_Project.ipynb
+|-- README.md
+`-- Simple_Linear_Regression_Project.ipynb
+```
+
+The two original notebooks and CSV remain at the root. `docs/figures/` contains unchanged copies of existing embedded PNGs for documentation, and `images/` contains the new original banner. There is no `requirements.txt`, `LICENSE`, `data/`, `notebooks/`, model export, executable script or CI workflow. See the [validation record](docs/VALIDATION.md) for artifact and hash checks.
+
 ## 16 Installation and Reproduction
 
 Clone the repository and work from its root:
@@ -257,6 +295,17 @@ On systems exposing only `python3`, use `python3` for virtual-environment creati
 The housing notebook additionally needs the exact, absent `AmesHousing.csv`; substituting the advertising CSV is invalid. See [reproduction boundaries and troubleshooting](docs/REPRODUCIBILITY.md) for both notebooks.
 
 ## 17 Future Roadmap, Author and Credits
+
+The following are **future work, not implemented advertising experiments**:
+
+- [ ] Fit a genuine multiple-feature advertising model and evaluate channel interactions.
+- [ ] Add repeated splits or cross-validation, with preprocessing fitted within training folds.
+- [ ] Investigate residuals, influential records and the suitability of a linear conditional mean.
+- [ ] Compare polynomial terms, Ridge and Lasso against the same evaluation design.
+- [ ] Estimate predictive uncertainty and assess grouped or temporal generalization if identifiers become available.
+- [ ] Resolve the [audit recommendations](docs/CODE_AUDIT.md), record dependency versions and establish dataset provenance and units.
+
+The existing multiple-regression notebook is a housing exercise; it does not complete the advertising roadmap. No roadmap change or audit correction has been applied to the original implementation.
 
 **Khaled Amireh** · [GitHub](https://github.com/khaled-amireh) · [Portfolio](https://portfolio-1kpn.onrender.com)
 
