@@ -127,6 +127,22 @@ A useful linear conditional mean, representative independent observations and st
 
 The original test figure uses `X_test, y_test` for red points and the training-fitted line evaluated at training coordinates. TV has the strongest saved holdout fit among the three single-channel models, with substantial unexplained variation. Its R² is a regression score, not classification accuracy. The [original training figure](docs/figures/tv-train.png) is also preserved as a verbatim copy of its embedded output.
 
+### Radio Advertising
+
+**Input:** `Radio`, column 1. **Estimator:** default `LinearRegression()`. **Split:** 160 train / 40 test, seed 1. Cells 31–43 contain the experiment.
+
+| Saved metric | Value |
+|---|---:|
+| MSE | 11.940633086605168 |
+| RMSE | 3.455522114906106 |
+| R² | 0.35713855215895074 |
+
+![Original Radio training scatter and fitted line, saved in cell 39](docs/figures/radio-train.png)
+
+Radio ranks second on the shared holdout. Its training chart shows a positive fitted slope with considerable vertical scatter, which does not establish a causal response to increased radio spend.
+
+> **Visualization defect:** the [original figure titled “Testing Set”](docs/figures/radio-test-labeled.png) (cell 41) scatters `X_train, y_train`, so it does not visualize the holdout. The numerical metrics in cell 43 still use `y_test, y_pred`. The figure is preserved without correction.
+
 ## 13 Technical Decisions and Trade-Offs
 
 | Implemented choice | Benefit | Trade-off |
